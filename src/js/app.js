@@ -159,9 +159,26 @@
 
   checkCompleteness();
 
+  // Texts change length between languages, which moves everything below the
+  // header. Keep the section the visitor is reading at the same screen position.
+  function readingAnchor() {
+    var headerBottom = document.querySelector('.top').getBoundingClientRect().bottom;
+    var blocks = document.querySelectorAll('[data-section]');
+    for (var i = 0; i < blocks.length; i++) {
+      var rect = blocks[i].getBoundingClientRect();
+      if (rect.bottom > headerBottom) return { el: blocks[i], top: rect.top };
+    }
+    return null;
+  }
+
   keys.forEach(function (key) {
     key.addEventListener('click', function () {
+      var anchor = window.scrollY > 0 ? readingAnchor() : null;
       applyLanguage(key.getAttribute('data-lang'), { remember: true });
+      if (anchor) {
+        var shift = anchor.el.getBoundingClientRect().top - anchor.top;
+        if (shift) window.scrollBy({ top: shift, behavior: 'instant' });
+      }
     });
   });
 
