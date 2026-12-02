@@ -1,1 +1,42 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch between Kazakh Russian and English from every main page with clearly labelled buttons,high,1
+FR-02,FR,,"Switching language updates all visible text, html lang, page title and meta description without reloading",high,1
+FR-03,FR,,The chosen language is remembered for the next visit and can be shared through a ?lang= link,medium,2
+FR-04,FR,,"Intro section shows name, photo, current role and a short introduction",high,1
+FR-05,FR,,"Education section shows KBTU, the Information Systems major (2024-2028) and School No. 156 Almaty",high,1
+FR-06,FR,,Subjects section lists completed subjects with a short accurate description of each,high,1
+FR-07,FR,,"Activities section shows hobbies, achievements, extracurricular activities, work experience and spoken languages",high,1
+FR-08,FR,,Projects section lists projects with links only where the link is safe and public,high,1
+FR-09,FR,,Plans section states future study plans at the level of detail the author is comfortable with,medium,1
+FR-10,FR,,"Contact section offers professional links (GitHub, LinkedIn, Telegram) and a short privacy statement",high,1
+FR-11,FR,,Navigation lets the visitor jump to any section; on small screens it is behind a menu button,high,2
+NFR-01,NFR,,Layout works from 320 px to 1920 px; at 375 px there is no horizontal scrolling,high,1
+NFR-02,NFR,,Language buttons and navigation stay reachable in one tap from any scroll position (sticky header),medium,2
+NFR-03,NFR,,"Semantic landmarks, skip link, visible focus, alt text on every image, contrast >= 4.5:1, reduced-motion support",high,2
+NFR-04,NFR,,"No phone, address, grades, documents, e-mail or student ID on the page; photo stripped of EXIF/GPS metadata",high,1
+NFR-05,NFR,,"HTTPS only, no http:// assets, no third-party scripts, no secrets in repo, security headers via .htaccess",high,2
+NFR-06,NFR,,"Whole page under 400 KB, photo under 150 KB, no frameworks",medium,1
+NFR-07,NFR,,Translations live in one data file separate from HTML/CSS/JS logic; no build step,medium,1
+NFR-08,NFR,,If JavaScript or the content file fails the page still shows complete English content,medium,2
+US-01,US,FR-01,As a Kazakh-speaking visitor I want to read the site in Kazakh so that I understand everything in my native language,high,1
+AC-01,AC,US-01,"Given the page is open in English, When I press the KK button, Then all visible text is in Kazakh and html lang is kk",high,1
+AC-02,AC,US-01,"Given the page is in Kazakh, When I look at the browser tab, Then the page title is in Kazakh",high,1
+US-02,US,FR-01,As a Russian-speaking visitor I want to switch to Russian from any scroll position so that I do not have to look for the switch,high,1
+AC-03,AC,US-02,"Given I have scrolled to the contact section, When I press RU in the header, Then the text changes to Russian and I stay at the same section",high,1
+US-03,US,FR-03,As a returning visitor I want the site to remember my language so that I do not switch it every time,medium,2
+AC-04,AC,US-03,"Given I chose RU earlier, When I reload the page, Then it opens in Russian",medium,2
+AC-05,AC,US-03,"Given I open a link ending in ?lang=kk, When the page loads, Then it is shown in Kazakh",medium,2
+US-04,US,FR-05,As a recruiter I want to jump straight to education and subjects so that I can judge the background quickly,high,1
+AC-06,AC,US-04,"Given the page is open on desktop, When I click Education in the navigation, Then the page scrolls to the education section showing KBTU, Information Systems and School No. 156",high,1
+US-05,US,FR-11,As a phone user I want a compact menu so that the page fits my screen,high,2
+AC-07,AC,US-05,"Given a 375 px wide screen, When the page loads, Then there is no horizontal scrolling",high,1
+AC-08,AC,US-05,"Given a 375 px wide screen, When I tap the menu button, Then the section links and the three language buttons are visible and usable",high,2
+US-06,US,FR-08,As a recruiter I want links to real projects so that I can see code,high,1
+AC-09,AC,US-06,"Given the projects section, When I click the Promptly link, Then the GitHub repository opens over HTTPS in a new tab",high,1
+US-07,US,FR-10,As a classmate I want to contact Alikhan without a phone number so that I can reach him safely,high,1
+AC-10,AC,US-07,"Given the contact section, When I click Telegram, GitHub or LinkedIn, Then the correct HTTPS profile opens",high,1
+AC-11,AC,US-07,"Given the privacy section, When I read it in any language, Then it explains what is and is not published",high,1
+US-08,US,NFR-03,As a keyboard user I want to reach every control with Tab so that I can use the site without a mouse,medium,2
+AC-12,AC,US-08,"Given the page has just loaded, When I press Tab, Then a skip-to-content link appears first and every following control shows a visible focus outline",medium,2
+US-09,US,NFR-08,As a visitor with a blocked script I want to still read the page so that a failure does not leave me with nothing,medium,2
+AC-13,AC,US-09,"Given JavaScript is disabled, When I open the page, Then the full English content is readable",medium,2
