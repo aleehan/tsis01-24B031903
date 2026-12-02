@@ -1,4 +1,7 @@
 URL: https://
 Commit: v1.0
-Test credentials: see submission form / not required
+Test credentials: not required (no login)
 Known limitations:
+- Free InfinityFree hosting: a browser check page may appear on the first visit and some Apache headers may be ignored.
+- Without JavaScript the page is shown in English only.
+- Fonts are system fonts, so typography differs slightly between devices.

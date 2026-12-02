@@ -1,2 +1,2 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/aleehan/tsis01-24B031903
+Vibe platform project: Claude Code (desktop app, local project; no hosted project URL). AI exchanges are in ai/exchange-NN.md of the repository.

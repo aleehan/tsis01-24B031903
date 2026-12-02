@@ -1,11 +1,11 @@
 {
-  "student_id": "",
-  "full_name": "",
+  "student_id": "24B031903",
+  "full_name": "Murat Alikhan",
   "group": "",
   "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "repo_url": "https://github.com/aleehan/tsis01-24B031903",
   "release_tag": "v1.0",
-  "vibe_platform": "",
+  "vibe_platform": "Claude Code",
   "vibe_project_url": "",
   "languages": [
     "kk",
@@ -13,5 +13,9 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Free InfinityFree hosting: a browser check page may appear on the first visit and some Apache headers may be ignored",
+    "Translations are loaded with JavaScript; without JavaScript the page is shown in English only",
+    "Fonts are the visitor's system fonts, so typography differs slightly between devices"
+  ]
 }
