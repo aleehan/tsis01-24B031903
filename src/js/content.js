@@ -62,12 +62,12 @@ window.CONTENT = {
     "act.lang.text": "Kazakh: native. Russian: fluent. English: B1.",
 
     "projects.title": "Projects",
-    "proj.promptly.text": "Full-stack web app on React, Node.js/Express and PostgreSQL. I wrote its test plan, test cases and bug reports.",
+    "proj.promptly.text": "Full-stack web app. I wrote its test plan, test cases and bug reports.",
     "proj.promptly.link": "Source on GitHub",
     "proj.gamekeeper.text": "Desktop program that blocks CS2 once the daily match limit is used up.",
     "proj.gamekeeper.nolink": "Code is not published",
     "proj.site.title": "This website",
-    "proj.site.text": "One-page site in Kazakh, Russian and English, written in plain HTML, CSS and JavaScript with the help of Claude Code. Requirements, tests and review notes are in the repository.",
+    "proj.site.text": "One-page site in Kazakh, Russian and English, written with the help of Claude Code. Requirements, tests and review notes are in the repository.",
     "proj.site.link": "Repository on GitHub",
 
     "plans.title": "Plans",
@@ -142,12 +142,12 @@ window.CONTENT = {
     "act.lang.text": "Казахский: родной. Русский: свободно. Английский: B1.",
 
     "projects.title": "Проекты",
-    "proj.promptly.text": "Full-stack веб-приложение на React, Node.js/Express и PostgreSQL. Я написал для него тест-план, тест-кейсы и баг-репорты.",
+    "proj.promptly.text": "Full-stack веб-приложение. Я написал для него тест-план, тест-кейсы и баг-репорты.",
     "proj.promptly.link": "Исходный код на GitHub",
     "proj.gamekeeper.text": "Десктопная программа, которая блокирует CS2, когда исчерпан дневной лимит матчей.",
     "proj.gamekeeper.nolink": "Код не опубликован",
     "proj.site.title": "Этот сайт",
-    "proj.site.text": "Одностраничный сайт на казахском, русском и английском, написан на чистых HTML, CSS и JavaScript с помощью Claude Code. Требования, тесты и заметки по ревью лежат в репозитории.",
+    "proj.site.text": "Одностраничный сайт на казахском, русском и английском, написан с помощью Claude Code. Требования, тесты и заметки по ревью лежат в репозитории.",
     "proj.site.link": "Репозиторий на GitHub",
 
     "plans.title": "Планы",
@@ -222,12 +222,12 @@ window.CONTENT = {
     "act.lang.text": "Қазақ тілі: ана тілім. Орыс тілі: еркін. Ағылшын тілі: B1.",
 
     "projects.title": "Жобалар",
-    "proj.promptly.text": "React, Node.js/Express және PostgreSQL негізіндегі full-stack веб-қосымша. Оған тест-жоспар, тест-кейстер мен баг-репорттар жаздым.",
+    "proj.promptly.text": "Full-stack веб-қосымша. Оған тест-жоспар, тест-кейстер мен баг-репорттар жаздым.",
     "proj.promptly.link": "GitHub-тағы бастапқы код",
     "proj.gamekeeper.text": "Күнделікті матч лимиті таусылғанда CS2-ні бұғаттайтын десктоп бағдарлама.",
     "proj.gamekeeper.nolink": "Коды жарияланбаған",
     "proj.site.title": "Осы сайт",
-    "proj.site.text": "Қазақ, орыс және ағылшын тілдеріндегі бір беттік сайт, Claude Code көмегімен таза HTML, CSS және JavaScript-пен жазылған. Талаптар, тесттер мен ревью жазбалары репозиторийде.",
+    "proj.site.text": "Қазақ, орыс және ағылшын тілдеріндегі бір беттік сайт, Claude Code көмегімен жазылған. Талаптар, тесттер мен ревью жазбалары репозиторийде.",
     "proj.site.link": "GitHub-тағы репозиторий",
 
     "plans.title": "Жоспарлар",

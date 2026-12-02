@@ -140,6 +140,11 @@
     document.addEventListener('click', function (event) {
       if (isMenuOpen() && !event.target.closest('.top')) setMenu(false);
     });
+    window.addEventListener('hashchange', function () { setMenu(false); });
+    // Close the menu if the screen grows past the mobile breakpoint.
+    window.matchMedia('(min-width: 761px)').addEventListener('change', function (mq) {
+      if (mq.matches) setMenu(false);
+    });
   }
 
   /* ---------- start ---------- */
