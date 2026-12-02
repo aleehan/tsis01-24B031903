@@ -1,0 +1,13 @@
+%% Sitemap: one page, eight anchored sections, plus the 404 page
+flowchart TD
+  root["index.html<br/>?lang=kk | ru | en"]
+  root --> intro["#intro<br/>name, photo, short introduction"]
+  root --> education["#education<br/>KBTU, Information Systems, School No. 156"]
+  root --> subjects["#subjects<br/>completed subjects"]
+  root --> activities["#activities<br/>work, achievements, hobbies, languages"]
+  root --> projects["#projects<br/>Promptly, Gamekeeper"]
+  root --> plans["#plans<br/>future plans"]
+  root --> contact["#contact<br/>GitHub, LinkedIn, Telegram"]
+  root --> privacy["#privacy<br/>what is and is not published"]
+  root -.-> e404["404.html<br/>any unknown URL"]
+  e404 -.->|link back| root

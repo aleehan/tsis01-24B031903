@@ -1,0 +1,53 @@
+%% Class/component diagram of the front-end (NFR-07: content separate from logic)
+classDiagram
+  direction LR
+  class IndexHtml {
+    <<page>>
+    +header: brand, nav links, lang keys, menu button
+    +main: 8 sections with data-section
+    +footer: status line
+    +data-i18n attributes
+  }
+  class StyleCss {
+    <<stylesheet>>
+    +:root custom properties (ink ramp, amber accent, spacing)
+    +layout: gutter grid, header, menu
+    +@media (max-width: 760px)
+    +@media (prefers-reduced-motion)
+  }
+  class ContentJs {
+    <<data>>
+    +CONTENT.en : Dictionary
+    +CONTENT.ru : Dictionary
+    +CONTENT.kk : Dictionary
+  }
+  class AppJs {
+    <<module>>
+    -SUPPORTED = [kk, ru, en]
+    +pickLanguage() string
+    +applyLanguage(lang)
+    -translateText(dict)
+    -translateAttributes(dict)
+    -updateMeta(dict)
+    -remember(lang)
+    +toggleMenu()
+    +closeMenuOnLink()
+  }
+  class Htaccess {
+    <<server config>>
+    +HTTPS redirect
+    +security headers (CSP, nosniff, referrer)
+    +ErrorDocument 404
+  }
+  class NotFoundHtml {
+    <<page>>
+    +message in kk / ru / en
+    +link back to index
+  }
+  IndexHtml ..> StyleCss : link rel=stylesheet
+  IndexHtml ..> ContentJs : script defer
+  IndexHtml ..> AppJs : script defer
+  AppJs --> ContentJs : reads CONTENT
+  AppJs --> IndexHtml : updates DOM text, lang, title
+  Htaccess ..> NotFoundHtml : ErrorDocument 404
+  NotFoundHtml ..> StyleCss

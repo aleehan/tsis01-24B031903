@@ -25,7 +25,7 @@ External items:
 | Item | Source | Owner | License / permission |
 | --- | --- | --- | --- |
 | Portrait photo `src/img/alikhan-*.jpg` | Author's phone | Alikhan Murat | Author's own work, published by the author |
-| Icons (GitHub, LinkedIn, Telegram, arrows) | Hand-drawn inline SVG paths in this repo | Alikhan Murat | Original; brand names are used only as link labels |
+| Icons (arrow, menu) | Inline SVG paths written for this repo | Alikhan Murat | Original; GitHub, LinkedIn and Telegram appear only as text labels, no brand logos |
 | Fonts | System font stack (no web fonts downloaded) | OS vendors | Not redistributed |
 | Organisation names (KBTU, Samsung Electronics, SDU, Cisco NetAcad) | Plain text only, no logos | Respective organisations | Factual mention, no logos or trademarks reproduced |
 
@@ -63,7 +63,7 @@ Bystanders: the photo shows a few people far in the background. They are a few p
 | Copyright | Reusing someone's template, icons, fonts or logos | Layout and CSS written for this project; icons are original inline SVG; no logos; system fonts only; full list in `LICENSES.md` |
 | False claims | AI "improves" the bio with skills or awards the author does not have | Every sentence traced to the author's answers; the Cisco course is labelled "in progress", the hackathon as a team result; no percentages, ratings or invented metrics |
 | Bias in generated text | AI adds clichés ("passionate", "results-driven"), gendered or culture-specific assumptions, or a Kazakh text translated from Russian that sounds unnatural | Plain factual wording; author (native Kazakh speaker) reviews kk and ru; no comparisons with other people |
-| Account security | Hosting/GitHub account takeover → site defacement; leaking credentials in the public repo | 2FA on GitHub; unique password for InfinityFree stored only in a password manager; no credentials in the repo or commit history; `.htaccess` blocks access to dot-files |
+| Account security | Hosting/GitHub account takeover → site defacement; leaking credentials in the public repo | 2FA recommended on GitHub (author to enable); unique password for InfinityFree stored only in a password manager; no credentials in the repo or commit history; `.htaccess` blocks access to dot-files |
 
 ## Contact method
 

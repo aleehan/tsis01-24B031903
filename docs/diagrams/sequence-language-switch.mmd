@@ -1,0 +1,29 @@
+%% Sequence diagram: visitor switches the language (FR-01, FR-02, FR-03)
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant H as index.html (EN baked in)
+  participant A as app.js
+  participant C as content.js (kk / ru / en)
+  participant S as localStorage
+
+  V->>B: open https://<subdomain>/?lang=kk
+  B->>H: load page, render English markup
+  B->>C: load content data (defer)
+  B->>A: run app.js (defer)
+  A->>A: pickLanguage(): ?lang, then saved, then navigator.languages, then "en"
+  A->>S: getItem("lang")
+  S-->>A: null (first visit)
+  A->>C: CONTENT["kk"]
+  C-->>A: strings for kk
+  A->>H: set textContent of every [data-i18n], set alt/aria-label, title, meta description
+  A->>H: document.documentElement.lang = "kk", aria-pressed on KK key
+  V->>B: press RU key (data-testid="lang-ru")
+  B->>A: click event
+  A->>C: CONTENT["ru"]
+  A->>H: apply strings, html lang = "ru" (scroll position kept)
+  A->>S: setItem("lang", "ru")
+  A->>B: history.replaceState(?lang=ru)
+  alt content.js failed to load
+    A-->>H: keep English markup, hide language keys' pressed state on EN
+  end

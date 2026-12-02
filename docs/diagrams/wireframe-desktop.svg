@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1500" font-family="Consolas, monospace" font-size="16">
+  <title>Low-fidelity wireframe, desktop 1280 px</title>
+  <rect width="1280" height="1500" fill="#fff"/>
+  <g fill="none" stroke="#333" stroke-width="2">
+    <rect x="0" y="0" width="1280" height="64"/>
+    <rect x="200" y="96" width="880" height="1380" stroke-dasharray="6 6"/>
+    <rect x="232" y="128" width="460" height="300"/>
+    <rect x="760" y="120" width="288" height="384"/>
+    <line x1="760" y1="120" x2="1048" y2="504"/><line x1="1048" y1="120" x2="760" y2="504"/>
+    <rect x="232" y="456" width="140" height="44"/><rect x="388" y="456" width="140" height="44"/>
+    <line x1="296" y1="560" x2="296" y2="1440" stroke-dasharray="4 4"/>
+  </g>
+  <g fill="#333">
+    <text x="24" y="40">Alikhan Murat</text>
+    <text x="420" y="40">Education  Subjects  Activities  Projects  Plans  Contact</text>
+    <text x="1080" y="40">[KK][RU][EN]</text>
+    <text x="248" y="168" font-size="28">Alikhan Murat</text>
+    <text x="248" y="208">headline: IS student at KBTU,</text>
+    <text x="248" y="232">going for full-stack development</text>
+    <text x="248" y="280">short intro paragraph (3 lines)</text>
+    <text x="248" y="304">languages: kk / ru / en (B1)</text>
+    <text x="250" y="484">GitHub</text><text x="404" y="484">Contact</text>
+    <text x="830" y="530">photo 3:4 (img alt)</text>
+    <text x="232" y="590">01</text><text x="320" y="590">Education: timeline rows (years in gutter)</text>
+    <text x="232" y="700">02</text><text x="320" y="700">Subjects: 2-column list, title + one line</text>
+    <text x="232" y="830">03</text><text x="320" y="830">Activities: work / achievements / hobbies / languages</text>
+    <text x="232" y="960">04</text><text x="320" y="960">Projects: rows with stack + link arrow</text>
+    <text x="232" y="1080">05</text><text x="320" y="1080">Plans: one paragraph</text>
+    <text x="232" y="1180">06</text><text x="320" y="1180">Contact: 3 link rows (service, handle, arrow)</text>
+    <text x="232" y="1290">07</text><text x="320" y="1290">Privacy: short statement</text>
+    <text x="232" y="1440">footer status line: (c) 2026, updated date, built with AI note</text>
+  </g>
+</svg>
