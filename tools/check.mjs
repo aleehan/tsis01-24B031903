@@ -63,41 +63,74 @@ check('S-11', 'English text in HTML equals content.en', drift.length === 0, drif
 const kkSpecific = /[әғқңөұүһі]/i;
 check('S-12', 'kk content contains Kazakh-specific letters', Object.values(C.kk).some((v) => kkSpecific.test(v)));
 
-// 7. Walk src/: no http:// assets, no secrets, size budget
+// 7. Walk src/: no http:// assets or links anywhere, no secrets
 const files = [];
 const walk = (d) => readdirSync(d).forEach((f) => {
   const p = join(d, f);
   statSync(p).isDirectory() ? walk(p) : files.push(p);
 });
 walk(src);
-const textFiles = files.filter((f) => ['.html', '.css', '.js', '.svg', ''].includes(extname(f)) || f.endsWith('.htaccess'));
-const insecure = textFiles.filter((f) => /(src|href|url\()\s*=?\s*["']?http:\/\//i.test(readFileSync(f, 'utf8')));
-check('S-13', 'no http:// assets or links', insecure.length === 0, insecure.join(', '));
+const textFiles = files.filter((f) => ['.html', '.css', '.js', '.svg'].includes(extname(f)) || f.endsWith('.htaccess'));
+const httpRe = /(?:src|href|srcset|imagesrcset|content|action)\s*=\s*["'][^"']*http:\/\/|url\(\s*["']?http:\/\//i;
+const insecure = textFiles.filter((f) => httpRe.test(readFileSync(f, 'utf8')));
+check('S-13', 'no http:// in src, href, srcset, content or url()', insecure.length === 0, insecure.join(', '));
 const secretRe = /(api[_-]?key|secret|password|passwd|token)\s*[:=]\s*["'][^"']{6,}/i;
 const secrets = textFiles.filter((f) => secretRe.test(readFileSync(f, 'utf8')));
 check('S-14', 'no secrets in src/', secrets.length === 0, secrets.join(', '));
-const pagePaths = ['index.html', 'css/style.css', 'js/content.js', 'js/app.js', 'img/alikhan-800.jpg', 'img/avatar-32.png', 'fonts/tiny5-regular.woff2', 'fonts/tiny5-bold.woff2', 'favicon.svg'];
-const pageBytes = pagePaths.reduce((n, p) => n + statSync(join(src, p)).size, 0);
-check('S-15', `page weight under 400 KB (${(pageBytes / 1024).toFixed(1)} KB)`, pageBytes < 400 * 1024);
-const photo = statSync(join(src, 'img/alikhan-800.jpg')).size;
-check('S-16', `photo under 150 KB (${(photo / 1024).toFixed(1)} KB)`, photo < 150 * 1024);
 
-// 8. Local references resolve to files
-const refs = [...new Set([...html.matchAll(/(?:src|href)="([^":]+)"/g)].map((m) => m[1].split('#')[0]).filter((r) => r && !r.startsWith('//')))];
-const broken = refs.filter((r) => { try { statSync(join(src, r.split('?')[0])); return false; } catch { return true; } });
-check('S-17', `local files referenced by index.html exist (${refs.length})`, broken.length === 0, broken.join(', '));
+// 8. Local references (src, href, srcset, CSS url) resolve to files; size budget from what the page really loads
+const refAttr = [...html.matchAll(/\b(?:src|href)="([^":]+)"/g)].map((m) => m[1]);
+const refSet = [...html.matchAll(/\b(?:srcset|imagesrcset)="([^"]+)"/g)]
+  .flatMap((m) => m[1].split(',').map((part) => part.trim().split(/\s+/)[0]));
+const cssText = readFileSync(join(src, 'css/style.css'), 'utf8');
+const cssRefs = [...cssText.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)].map((m) => join('css', m[1]));
+const refs = [...new Set([...refAttr, ...refSet, ...cssRefs]
+  .map((r) => r.split('#')[0].split('?')[0])
+  .filter((r) => r && !r.startsWith('//')))];
+const broken = refs.filter((r) => { try { statSync(join(src, r)); return false; } catch { return true; } });
+check('S-15', `local files referenced by index.html and style.css exist (${refs.length})`, broken.length === 0, broken.join(', '));
+const pageBytes = ['index.html', ...refs].reduce((n, p) => { try { return n + statSync(join(src, p)).size; } catch { return n; } }, 0);
+check('S-16', `everything the page references is under 400 KB (${(pageBytes / 1024).toFixed(1)} KB)`, pageBytes < 400 * 1024);
+const images = files.filter((f) => ['.jpg', '.jpeg', '.png', '.webp'].includes(extname(f).toLowerCase()));
+const heavy = images.filter((f) => statSync(f).size >= 150 * 1024);
+check('S-17', `every image under 150 KB (${images.length} images)`, heavy.length === 0, heavy.join(', '));
 
-// 8b. Every <use href="#id"> has an inline <symbol>, and no external sprite file is referenced (file:// blocks it)
-check('S-20', 'no external <use href="file.svg#id">', !/<use href="[^"#]+#/.test(html));
-const sheet = html;
+// 9. Sprites: inline <symbol>s only (file:// blocks <use href="other.svg#id">)
+check('S-18', 'no external <use href="file.svg#id">', !/<use href="[^"#]+#/.test(html));
 const usedSprites = [...new Set([...html.matchAll(/<use href="#([\w-]+)"/g)].map((m) => m[1]))];
-const missingSprites = usedSprites.filter((id) => !sheet.includes(`id="${id}"`));
-check('S-19', `every <use> points to an inline sprite (${usedSprites.length})`, missingSprites.length === 0, missingSprites.join(', '));
+const missingSprites = usedSprites.filter((id) => !html.includes(`<symbol id="${id}"`));
+check('S-19', `every <use> points to an inline <symbol> (${usedSprites.length})`, missingSprites.length === 0, missingSprites.join(', '));
 
-// 9. External links open safely
+// 10. External links open safely
 const blank = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map((m) => m[0]);
 const unsafe = blank.filter((t) => !/rel="noopener noreferrer"/.test(t) || !/href="https:\/\//.test(t));
-check('S-18', `target=_blank links use https and rel=noopener (${blank.length})`, unsafe.length === 0);
+check('S-20', `target=_blank links use https and rel=noopener (${blank.length})`, unsafe.length === 0);
+
+// 11. data-i18n elements hold plain text only (textContent would delete child elements)
+const withChildren = [...html.matchAll(/<(\w+)\b[^>]*\sdata-i18n="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)]
+  .filter((m) => /<\w/.test(m[3])).map((m) => m[2]);
+check('S-21', 'data-i18n elements contain no child elements', withChildren.length === 0, withChildren.join(', '));
+
+// 12. Server config and error page
+const htaccess = readFileSync(join(src, '.htaccess'), 'utf8');
+check('S-22', '.htaccess sets CSP, nosniff, HTTPS redirect and ErrorDocument 404',
+  /Content-Security-Policy/.test(htaccess) && /X-Content-Type-Options "nosniff"/.test(htaccess) &&
+  /RewriteRule \^ https:\/\//.test(htaccess) && /ErrorDocument 404 \/404\.html/.test(htaccess));
+const notFound = readFileSync(join(src, '404.html'), 'utf8');
+const relative404 = [...notFound.matchAll(/\b(?:src|href)="([^"]+)"/g)].map((m) => m[1])
+  .filter((r) => !r.startsWith('/') && !r.startsWith('https://'));
+check('S-23', '404.html uses absolute paths (it is served at any URL)', relative404.length === 0, relative404.join(', '));
+
+// 13. Cache-busting: every CSS/JS link carries the same ?v= (bump it on every deploy)
+const assetLinks = [...html.matchAll(/\b(?:href|src)="((?:css|js)\/[^"]+)"/g)].map((m) => m[1]);
+const versions = new Set(assetLinks.map((u) => (u.match(/\?v=([^"&]+)/) || [])[1]));
+check('S-24', `CSS/JS links carry one ?v= version (${[...versions].join(', ')})`, versions.size === 1 && !versions.has(undefined));
+
+// 14. The menu breakpoint is written once in CSS and once in app.js: they must agree
+const appJs = readFileSync(join(src, 'js/app.js'), 'utf8');
+const cssBp = Number((cssText.match(/@media \(max-width: (\d+)px\) \{\s*:root \{ --pad/) || [])[1]);
+const jsBp = Number((appJs.match(/DESKTOP_QUERY = '\(min-width: (\d+)px\)'/) || [])[1]);
+check('S-25', `menu breakpoint matches in CSS and JS (${cssBp} / ${jsBp})`, cssBp > 0 && jsBp === cssBp + 1);
 
 console.log(`\n${failed ? failed + ' check(s) failed' : 'All checks passed'}`);
 process.exit(failed ? 1 : 0);

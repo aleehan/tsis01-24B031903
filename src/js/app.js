@@ -9,12 +9,15 @@
   var SUPPORTED = ['kk', 'ru', 'en'];
   var FALLBACK = 'en';
   var STORAGE_KEY = 'lang';
+  // Must match the menu breakpoint in css/style.css (@media (max-width: 1120px)).
+  var DESKTOP_QUERY = '(min-width: 1121px)';
 
   var root = document.documentElement;
   root.classList.add('js');
 
   var content = window.CONTENT;
-  var keys = document.querySelectorAll('[data-lang]');
+  var header = document.querySelector('.top');
+  var langButtons = document.querySelectorAll('[data-lang]');
   var current = FALLBACK;
 
   /* ---------- storage that never throws (private mode, blocked storage) ---------- */
@@ -50,11 +53,6 @@
 
   /* ---------- apply a language to the page ---------- */
 
-  function setMeta(selector, value) {
-    var el = document.querySelector(selector);
-    if (el && value) el.setAttribute('content', value);
-  }
-
   function applyLanguage(lang, options) {
     var dict = content && content[lang];
     if (!dict) return;
@@ -75,15 +73,15 @@
 
     root.lang = lang;
     document.title = dict['meta.title'];
-    setMeta('meta[name="description"]', dict['meta.description']);
-    setMeta('meta[property="og:title"]', dict['meta.title']);
-    setMeta('meta[property="og:description"]', dict['meta.description']);
+    var description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute('content', dict['meta.description']);
+    // og: tags are read by link-preview crawlers, which do not run JavaScript,
+    // so they stay as written in index.html.
 
-    keys.forEach(function (key) {
-      key.setAttribute('aria-pressed', String(key.getAttribute('data-lang') === lang));
+    langButtons.forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === lang));
     });
     document.querySelectorAll('[data-lang-code]').forEach(function (el) { el.textContent = lang; });
-    updateMenuLabel();
 
     if (options && options.remember) {
       save(lang);
@@ -93,7 +91,8 @@
     }
   }
 
-  /* ---------- development check: every language has every key ---------- */
+  /* ---------- development check: every language has every key ----------
+     tools/check.mjs (S-08) is the real gate; this only helps while editing locally. */
 
   function checkCompleteness() {
     var reference = Object.keys(content[FALLBACK]);
@@ -110,24 +109,26 @@
   var nav = document.getElementById('site-nav');
 
   function isMenuOpen() {
-    return menuBtn && menuBtn.getAttribute('aria-expanded') === 'true';
+    return Boolean(menuBtn) && menuBtn.getAttribute('aria-expanded') === 'true';
   }
 
-  function updateMenuLabel() {
-    if (!menuBtn || !content) return;
-    var dict = content[current];
-    menuBtn.setAttribute('aria-label', isMenuOpen() ? dict['menu.close'] : dict['menu.open']);
-  }
-
-  function setMenu(open) {
+  function setMenu(open, options) {
     if (!menuBtn || !nav) return;
     menuBtn.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
-    updateMenuLabel();
+    // The button comes after the nav in the DOM, so move focus into the
+    // links that just appeared; otherwise Tab would skip them.
+    if (open && options && options.focusFirst) {
+      var first = nav.querySelector('a');
+      if (first) first.focus();
+    }
   }
 
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', function () { setMenu(!isMenuOpen()); });
+  if (menuBtn && nav && header) {
+    menuBtn.addEventListener('click', function (event) {
+      // detail === 0 means the button was activated from the keyboard.
+      setMenu(!isMenuOpen(), { focusFirst: event.detail === 0 });
+    });
     nav.addEventListener('click', function (event) {
       if (event.target.closest('a')) setMenu(false);
     });
@@ -138,11 +139,14 @@
       }
     });
     document.addEventListener('click', function (event) {
-      if (isMenuOpen() && !event.target.closest('.top')) setMenu(false);
+      if (isMenuOpen() && !header.contains(event.target)) setMenu(false);
+    });
+    // Keyboard users who Tab out of the header leave the menu behind closed.
+    header.addEventListener('focusout', function (event) {
+      if (isMenuOpen() && event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
     });
     window.addEventListener('hashchange', function () { setMenu(false); });
-    // Close the menu if the screen grows past the mobile breakpoint.
-    window.matchMedia('(min-width: 761px)').addEventListener('change', function (mq) {
+    window.matchMedia(DESKTOP_QUERY).addEventListener('change', function (mq) {
       if (mq.matches) setMenu(false);
     });
   }
@@ -150,19 +154,22 @@
   /* ---------- start ---------- */
 
   if (!content || !content[FALLBACK]) {
-    // content.js failed to load: the English markup stays, the other keys are disabled.
-    keys.forEach(function (key) {
-      if (key.getAttribute('data-lang') !== FALLBACK) key.disabled = true;
+    // content.js failed to load: the English markup stays, the other buttons are disabled.
+    langButtons.forEach(function (button) {
+      if (button.getAttribute('data-lang') !== FALLBACK) button.disabled = true;
     });
     return;
   }
 
-  checkCompleteness();
+  if (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+    checkCompleteness();
+  }
 
   // Texts change length between languages, which moves everything below the
   // header. Keep the section the visitor is reading at the same screen position.
   function readingAnchor() {
-    var headerBottom = document.querySelector('.top').getBoundingClientRect().bottom;
+    if (!header) return null;
+    var headerBottom = header.getBoundingClientRect().bottom;
     var blocks = document.querySelectorAll('[data-section]');
     for (var i = 0; i < blocks.length; i++) {
       var rect = blocks[i].getBoundingClientRect();
@@ -171,10 +178,10 @@
     return null;
   }
 
-  keys.forEach(function (key) {
-    key.addEventListener('click', function () {
+  langButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
       var anchor = window.scrollY > 0 ? readingAnchor() : null;
-      applyLanguage(key.getAttribute('data-lang'), { remember: true });
+      applyLanguage(button.getAttribute('data-lang'), { remember: true });
       if (anchor) {
         var shift = anchor.el.getBoundingClientRect().top - anchor.top;
         if (shift) window.scrollBy({ top: shift, behavior: 'instant' });

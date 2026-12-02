@@ -26,12 +26,12 @@
   --ink: #1d1b16;
   --text: #1d1b16;
   --text-2: #4a453b;      /* 8.9:1 on paper */
-  --text-3: #6b6456;      /* 5.3:1 on paper */
+  --text-3: #6b6456;      /* 5.2:1 on paper */
   --line: rgba(29, 27, 22, 0.14);
 
   /* accent and the one moment colour */
-  --coral: #e0532f;       /* fills, always with ink text */
-  --coral-ink: #b33a1b;   /* coral as text, 5.6:1 on card */
+  --coral: #e8683f;       /* fills, always with ink text: 5.3:1 */
+  --coral-ink: #b33a1b;   /* coral as text: 5.3:1 on paper, 5.8:1 on card */
   --lime: #d4f25c;
 
   --pixel: "Tiny5", ui-monospace, "Cascadia Mono", Consolas, monospace;
@@ -277,7 +277,7 @@ main:focus { outline: none; }
 .btn:hover { color: var(--text); background: var(--raised); }
 .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
 .btn--primary { background: var(--coral); }
-.btn--primary:hover { background: #ea6a47; }
+.btn--primary:hover { background: #ee7e59; }
 
 .hero__photo { position: relative; }
 .hero__frame {
@@ -520,16 +520,16 @@ h3 {
   .tiles--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1120px) {
   :root { --pad: 20px; --header-h: 64px; }
 
   .top__bar { gap: 12px; }
   .langs { margin-left: auto; gap: 6px; }
-  .menu-btn { display: grid; }
+  .js .menu-btn { display: grid; }
   .brand { font-size: 18px; gap: 10px; }
   .brand__avatar { width: 36px; height: 36px; }
 
-  .nav {
+  .js .nav {
     position: absolute;
     top: 100%;
     left: 0; right: 0;
@@ -542,14 +542,20 @@ h3 {
     transform: translateY(-4px);
     transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 0s linear 180ms;
   }
-  .nav.is-open {
+  .js .nav.is-open {
     visibility: visible;
     opacity: 1;
     transform: none;
     transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 0s;
   }
-  .nav__list { flex-direction: column; gap: 4px; }
-  .nav__list a { padding: 10px 8px; font-size: 20px; }
+  .js .nav__list { flex-direction: column; gap: 4px; }
+  .js .nav__list a { padding: 10px 8px; font-size: 20px; }
+
+  /* Without JavaScript the menu button cannot work, so the links wrap
+     into a second header row instead of hiding behind it (NFR-08). */
+  html:not(.js) .top__bar { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; }
+  html:not(.js) .nav { order: 3; width: 100%; margin: 0; }
+  html:not(.js) .nav__list { flex-wrap: wrap; }
 }
 
 @media (max-width: 760px) {
