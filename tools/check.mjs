@@ -76,16 +76,22 @@ check('S-13', 'no http:// assets or links', insecure.length === 0, insecure.join
 const secretRe = /(api[_-]?key|secret|password|passwd|token)\s*[:=]\s*["'][^"']{6,}/i;
 const secrets = textFiles.filter((f) => secretRe.test(readFileSync(f, 'utf8')));
 check('S-14', 'no secrets in src/', secrets.length === 0, secrets.join(', '));
-const pagePaths = ['index.html', 'css/style.css', 'js/content.js', 'js/app.js', 'img/alikhan-800.jpg', 'favicon.svg'];
+const pagePaths = ['index.html', 'css/style.css', 'js/content.js', 'js/app.js', 'img/alikhan-800.jpg', 'img/avatar-32.png', 'img/sprites.svg', 'fonts/tiny5-regular.woff2', 'fonts/tiny5-bold.woff2', 'favicon.svg'];
 const pageBytes = pagePaths.reduce((n, p) => n + statSync(join(src, p)).size, 0);
 check('S-15', `page weight under 400 KB (${(pageBytes / 1024).toFixed(1)} KB)`, pageBytes < 400 * 1024);
 const photo = statSync(join(src, 'img/alikhan-800.jpg')).size;
 check('S-16', `photo under 150 KB (${(photo / 1024).toFixed(1)} KB)`, photo < 150 * 1024);
 
 // 8. Local references resolve to files
-const refs = [...html.matchAll(/(?:src|href)="([^"#:]+)"/g)].map((m) => m[1]).filter((r) => !r.startsWith('//'));
+const refs = [...new Set([...html.matchAll(/(?:src|href)="([^":]+)"/g)].map((m) => m[1].split('#')[0]).filter((r) => r && !r.startsWith('//')))];
 const broken = refs.filter((r) => { try { statSync(join(src, r.split('?')[0])); return false; } catch { return true; } });
 check('S-17', `local files referenced by index.html exist (${refs.length})`, broken.length === 0, broken.join(', '));
+
+// 8b. Every sprite used in HTML exists in the sprite sheet
+const sheet = readFileSync(join(src, 'img/sprites.svg'), 'utf8');
+const usedSprites = [...new Set([...html.matchAll(/sprites\.svg#([\w-]+)/g)].map((m) => m[1]))];
+const missingSprites = usedSprites.filter((id) => !sheet.includes(`id="${id}"`));
+check('S-19', `every sprite used exists in sprites.svg (${usedSprites.length})`, missingSprites.length === 0, missingSprites.join(', '));
 
 // 9. External links open safely
 const blank = [...html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)].map((m) => m[0]);
