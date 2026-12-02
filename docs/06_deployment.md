@@ -45,6 +45,9 @@ _(desktop and mobile, each language, saved in `docs/evidence/deployed-*.png`)_
 | External links (GitHub, LinkedIn, Telegram, Promptly, repository) | _ |
 | Unknown URL shows 404 page | _ |
 | Security headers present (dev tools → Network → response headers) | _ |
+| No CSP or Permissions-Policy errors in the browser console (page and 404) | _ |
+| `og:image` changed to the absolute `https://<subdomain>/img/alikhan-800.jpg` and `og:url` added (review R-10); Telegram link preview shows the photo | _ |
+| `?v=` on CSS/JS bumped if files changed since the last upload (S-24) | _ |
 
 ## Hosting limitations
 

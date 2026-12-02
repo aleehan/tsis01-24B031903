@@ -38,8 +38,8 @@ Page structure (landmarks): `header` (brand, `nav`, language keys, menu button) 
 ## Navigation
 
 - Sticky header, always visible, so language keys and section links are one click away (NFR-02).
-- Desktop ≥ 761 px: section links inline in the header.
-- Mobile ≤ 760 px: links collapse into a menu opened by a button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). Tapping a link closes the menu; `Esc` closes it too. The three language keys stay outside the menu so they are reachable in one tap.
+- Desktop ≥ 1121 px: section links inline in the header (one breakpoint, `max-width: 1120px` in CSS and `DESKTOP_QUERY` in app.js; seven links in Russian need about 1100 px).
+- Phones, tablets and small laptops ≤ 1120 px: links collapse into a menu opened by a button (only when JavaScript runs; without it they wrap into a second header row) (`data-testid="menu"`, `aria-expanded`, `aria-controls`). Tapping a link closes the menu; `Esc` closes it too. The three language keys stay outside the menu so they are reachable in one tap.
 - Plain `#anchor` links, so navigation also works without JavaScript; `scroll-margin-top` keeps headings from hiding under the sticky header.
 - A "Skip to content" link is the first focusable element.
 

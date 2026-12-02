@@ -19,14 +19,15 @@ All test cases with results: [`tests.csv`](tests.csv). Every acceptance criterio
 | FR-10 | US-07 | AC-11 | T-11 | PASS |
 | NFR-03 | US-08 | AC-12 | T-12 | PASS |
 | NFR-08 | US-09 | AC-13 | T-13 | PASS |
-| NFR-04…NFR-07 | — | — | T-16, T-23 (static checks), T-17, T-24 | PASS |
+| NFR-04…NFR-07 | — | — | T-16, T-23, T-30 (static checks), T-17, T-24, T-27 | PASS |
+| Agentic review fixes | US-05, US-08, US-09 | AC-07, AC-12, AC-13 | T-26…T-30 | PASS |
 | Iteration 2 regression | US-01, US-02, US-05, US-09 | AC-01, AC-03, AC-07, AC-08, AC-13 | T-18…T-22 | PASS |
 
 Tests T-01…T-17 were run on 2026-12-02 on iteration 1 (dark design); T-18…T-24 re-ran the key checks on iteration 2 (pixel design) the same day against the local copy (`python -m http.server` on 127.0.0.1:8080) in the Chromium-based browser pane of the Claude desktop app, desktop width 800 px and mobile emulation 375×812. Checks on the deployed HTTPS site are listed in [`06_deployment.md`](06_deployment.md) and are still to be done.
 
 ## Automated checks
 
-`node tools/check.mjs` (no dependencies) validates the markers the course checker needs and the project's own non-functional requirements. Output on 2026-12-02 after the iteration 2 redesign:
+`node tools/check.mjs` (no dependencies) validates the markers the course checker needs and the project's own non-functional requirements. Output on 2026-12-02 after the agentic review fixes (commit 3e7bd05). Checks S-13…S-25 were rewritten or added after review finding R-08 and proved by breaking a scratch copy on purpose (T-30):
 
 ```
 PASS  S-01  meta charset utf-8
@@ -38,21 +39,26 @@ PASS  S-04  button data-testid="lang-en"
 PASS  S-05  menu button data-testid="menu"
 PASS  S-06  all 8 data-section blocks
 PASS  S-07  every <img> has alt (2 images)
-PASS  S-08  kk: same keys as en, none empty (72)
-PASS  S-08  ru: same keys as en, none empty (72)
-PASS  S-08  en: same keys as en, none empty (72)
-PASS  S-09  every key used in HTML exists in content (68 keys)
+PASS  S-08  kk: same keys as en, none empty (73)
+PASS  S-08  ru: same keys as en, none empty (73)
+PASS  S-08  en: same keys as en, none empty (73)
+PASS  S-09  every key used in HTML exists in content (71 keys)
 PASS  S-10  no unused content keys
 PASS  S-11  English text in HTML equals content.en
 PASS  S-12  kk content contains Kazakh-specific letters
-PASS  S-13  no http:// assets or links
+PASS  S-13  no http:// in src, href, srcset, content or url()
 PASS  S-14  no secrets in src/
-PASS  S-15  page weight under 400 KB (228.5 KB)
-PASS  S-16  photo under 150 KB (141.7 KB)
-PASS  S-17  local files referenced by index.html exist (8)
-PASS  S-20  no external <use href="file.svg#id">
-PASS  S-19  every <use> points to an inline sprite (11)
-PASS  S-18  target=_blank links use https and rel=noopener (6)
+PASS  S-15  local files referenced by index.html and style.css exist (10)
+PASS  S-16  everything the page references is under 400 KB (291.7 KB)
+PASS  S-17  every image under 150 KB (3 images)
+PASS  S-18  no external <use href="file.svg#id">
+PASS  S-19  every <use> points to an inline <symbol> (11)
+PASS  S-20  target=_blank links use https and rel=noopener (6)
+PASS  S-21  data-i18n elements contain no child elements
+PASS  S-22  .htaccess sets CSP, nosniff, HTTPS redirect and ErrorDocument 404
+PASS  S-23  404.html uses absolute paths (it is served at any URL)
+PASS  S-24  CSS/JS links carry one ?v= version (20261202)
+PASS  S-25  menu breakpoint matches in CSS and JS (1120 / 1121)
 
 All checks passed
 ```
@@ -86,13 +92,14 @@ Tester: _(first name or "classmate", with their permission)_, device: _, date: _
 | D-05 | Static check S-07 (iteration 2) | New pixel avatar in the header had an empty `alt`; on screens under 400 px the name next to it is hidden, so the link had no text | Translated alt text `brand.avatar` in kk / ru / en | 29e0fd8 | T-23 PASS |
 | D-06 | Visual check (iteration 2) | CS2 crosshair sprite drawn with thin lime lines was almost invisible on the paper background | Redrew the sprite with 3 px outlined arms | 29e0fd8 | Before: `evidence/pixel-desktop-activities-kk-before-crosshair-fix.jpg`, after: `evidence/pixel-mobile-activities-kk.jpg` |
 | D-07 | Author, opening `src/index.html` by double-click (iteration 2) | All pixel icons were missing: `<use href="img/sprites.svg#id">` is blocked by browsers for pages opened from disk (`file://`), although it worked over HTTP | Sprites are now inlined as `<symbol>`s at the top of `<body>` by `tools/sprites.py`; `sprites.svg` removed; new check S-20 forbids external `<use>` references | see git log "Inline pixel sprites" | T-25 PASS |
+| D-08 | My verification of review fix R-05 | After adding the 7th nav link, the Russian header at 880 px was 1026 px wide: horizontal scrolling and the links over the name | Menu breakpoint raised from 860 to 1120 px in CSS and JS; check S-25 keeps the two equal | 3e7bd05 | T-29 PASS |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
 | Area | Status |
 | --- | --- |
-| HTTPS | All external links are `https://`; no `http://` assets (S-13). `.htaccess` redirects HTTP to HTTPS (checks `X-Forwarded-Proto` because InfinityFree terminates TLS in front of Apache) and sends `upgrade-insecure-requests`. To verify on the deployed site. |
-| Security headers | `.htaccess` sets CSP (`default-src 'self'`, no inline scripts or styles), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; directory listing off; dot-files blocked. To verify with browser dev tools after upload, since free hosting may ignore some headers. |
+| HTTPS | All external links are `https://`; no `http://` assets (S-13). `.htaccess` redirects HTTP to HTTPS (checks `X-Forwarded-Proto` because InfinityFree terminates TLS in front of Apache) and sends `upgrade-insecure-requests`. To verify on the deployed site. HSTS was considered and rejected (review R-07): if the free certificate ever lapses, a cached HSTS policy would lock visitors out completely. |
+| Security headers | `.htaccess` sets CSP (`default-src 'none'`, only same-origin scripts, styles, images and fonts, no inline code), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; directory listing off; dot-files blocked. Checked statically by S-22; to verify with browser dev tools after upload, since free hosting may ignore some headers. |
 | Input validation | The site has no forms and no server code. The only input is the `?lang=` parameter: it is lower-cased and accepted only if it is one of `kk`, `ru`, `en`; anything else is ignored. Text is inserted with `textContent`, never `innerHTML`. |
 | Secrets | None exist: no API keys, no backend. S-14 scans `src/` for secret-like strings. Hosting password is kept only in the author's password manager and never committed. |
 | Authentication | Not used (`has_auth: false`), so no login page and no private area. |
