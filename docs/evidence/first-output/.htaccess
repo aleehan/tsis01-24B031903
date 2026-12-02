@@ -1,0 +1,40 @@
+# Apache config for InfinityFree (htdocs/.htaccess)
+
+# Serve text as UTF-8 so Kazakh and Cyrillic letters render correctly
+AddDefaultCharset utf-8
+AddCharset utf-8 .html .css .js .svg
+
+# Force HTTPS (InfinityFree terminates TLS in front of Apache, so check both)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Block dot-files such as .git or .env if they are ever uploaded by mistake
+  RewriteRule (^|/)\.(?!well-known/) - [F]
+</IfModule>
+
+# No directory listings
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# Cache static files for a week; HTML always revalidates
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
