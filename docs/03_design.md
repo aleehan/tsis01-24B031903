@@ -26,9 +26,10 @@ src/
   404.html          error page (kk / ru / en text side by side)
   .htaccess         HTTPS redirect, security headers, 404 mapping
   css/style.css     all styles; design tokens as CSS custom properties
+  fonts/            Tiny5 pixel font (subset WOFF2) + OFL.txt
   js/content.js     data only: CONTENT = { en, ru, kk }
   js/app.js         behaviour: language choice, menu
-  img/              portrait in two sizes (480, 800 px), metadata stripped
+  img/              portrait (480, 800 px), pixel avatar, sprites.svg
   favicon.svg
 ```
 
@@ -59,15 +60,25 @@ Page structure (landmarks): `header` (brand, `nav`, language keys, menu button) 
 
 ## Visual direction
 
-Written with the `unslop` skill (Damir Sokolovsky, CC BY 4.0) before styling:
+The visual direction changed between iterations. Both were written with the `unslop` skill (Damir Sokolovsky, CC BY 4.0) before styling.
+
+### Iteration 1: "Night terminal" (commits dacfa86…e821f70)
+
+Dark ink background, one amber accent from the evening sky in the portrait, mono "line number" gutter for section numbers and years, language keys drawn as keycaps. Screenshots: `evidence/local-desktop-en.jpg`, `evidence/local-mobile-375-menu-open.jpg`.
+
+### Iteration 2: "Pixel notebook" (commit 29e0fd8, current)
+
+Changed at my request after I showed the agent a pixel-style reference screenshot (exchange 03). Only the style was taken from the reference (pixel type, paper background, hard shadows, stickers); its layout, name, characters and sprites were not copied.
 
 - **Product.** Personal page of a 3rd-year Information Systems student at KBTU, for recruiters and teachers, in Kazakh, Russian and English.
-- **Character.** Collected, technical, a little warm.
-- **World.** A late session at a desk in Almaty: dark terminal, the evening sky over the stone building in the portrait.
-- **Moments.** The portrait, framed like a window, the only image and the only warm light on the page; the language keys drawn as real keycaps.
-- **Signature.** A mono "line number" gutter: section numbers `01`–`08` and timeline years share one left column, like an editor.
+- **Character.** Playful, exact, a little warm.
+- **World.** A student's notebook from a pixel game: paper, ink outlines, small items from my real life (laptop, gym, skiing near Almaty, CS2).
+- **Moments.** The portrait in a lime frame with two pixel stickers; the hobbies shown as an "inventory" of pixel items.
+- **Signature.** Hard 4 px ink offset shadow on every card and button; buttons and keys "press" into it (shadow goes to 0, element moves 2–4 px).
 
-Tokens: ink neutral ramp (`#0b0d14` page, `#11141c` raised, `#eef0f5` / `#a3a9b8` / `#7a8296` text), one amber accent `#e3b663` taken from the clouds in the photo, system UI font plus system mono, 4 px spacing grid, one easing curve `cubic-bezier(0.22, 1, 0.36, 1)`.
+Tokens: warm paper ramp (`#f4f1e8` page, `#fffdf7` cards, `#1d1b16` ink, `#4a453b` / `#6b6456` text), coral `#e0532f` as the only chrome accent (as text `#b33a1b`, 5.6:1), lime `#d4f25c` only behind the portrait and on the active language key. Type: Tiny5 (pixel, OFL) for headings, labels, buttons and numbers; system sans for paragraphs. 4 px spacing grid, one easing curve `cubic-bezier(0.22, 1, 0.36, 1)`.
+
+Pixel art: 11 original sprites drawn as character grids in `tools/sprites.py` and generated into `src/img/sprites.svg` (one `<symbol>` per sprite, used with `<use href>`). The header avatar `src/img/avatar-32.png` is my own photo reduced to 32×32 px with 12 colours and shown with `image-rendering: pixelated`.
 
 ## Design decisions and trade-offs
 
@@ -77,8 +88,9 @@ Tokens: ink neutral ramp (`#0b0d14` page, `#11141c` raised, `#eef0f5` / `#a3a9b8
 | DD-02 | One page with anchored sections | Separate page per section | Required content is short; one URL to share; language switch and tests apply to one document; mirrors the restrained reference sites | Long scroll on mobile; per-section deep links rely on anchors |
 | DD-03 | Translations in one `content.js` loaded with `<script defer>`, English also baked into HTML | `fetch()` of `kk.json` / `ru.json`; three separate HTML files per language; PHP `?lang` rendering | No network request that can fail separately, works from `file://` and through InfinityFree's browser check; switching is instant; English fallback without JS | All three languages are downloaded (~20 KB) even if one is read; search engines index the English version first |
 | DD-04 | Contact through public profile links only | PHP contact form, `mailto:` | No personal data stored, nothing to spam or exploit, no input validation surface | Visitor needs a GitHub/LinkedIn/Telegram account to write |
-| DD-05 | System fonts, no web fonts | Self-hosted Inter / IBM Plex | Correct Kazakh glyphs (ә, ғ, қ, ң, ө, ұ, ү, һ, і) on every OS, zero extra bytes, no licence to track | Typeface differs slightly between Windows, macOS and Android |
+| DD-05 | Iteration 1: system fonts only. Iteration 2: self-hosted pixel font Tiny5 for display text, system fonts for paragraphs | Pixelify Sans, Press Start 2P, Handjet; Google Fonts CDN | Pixelify Sans lacks ә ғ қ ң ө ұ ү һ (checked with fontTools); Press Start 2P is too wide for long Kazakh headings; Handjet hardly reads as pixel. Tiny5 has every Kazakh letter, is OFL, and after subsetting to Latin + Cyrillic + punctuation and pinning the axes it is 5 KB per weight. Self-hosting keeps CSP `font-src 'self'` and avoids a third-party request | Two extra requests (~10 KB); paragraphs still use the device's system font, so body text looks slightly different between OSes |
+| DD-06 | Pixel art as one SVG sprite sheet generated from text grids | PNG sprites; inline SVG in every place; emoji or an icon set | One cached file (19 KB) for 11 sprites, crisp at any size (`shape-rendering: crispEdges`), editable as text in `tools/sprites.py`, no third-party licence | `<use href>` to an external file needs same-origin hosting (fine on InfinityFree); sprites are decorative and hidden from screen readers |
 
 ## Reused components
 
-No third-party code, CSS framework or icon set is used. The only reused material is listed in [`../LICENSES.md`](../LICENSES.md): the author's own photo, original inline SVG arrow icons, and the `unslop` design method (process only, no code copied).
+No third-party code, CSS framework or icon set is used. Reused material is listed in [`../LICENSES.md`](../LICENSES.md): the Tiny5 font (SIL OFL 1.1, licence file shipped in `src/fonts/OFL.txt`), the author's own photo, original pixel sprites, and the `unslop` design method (process only, no code copied).

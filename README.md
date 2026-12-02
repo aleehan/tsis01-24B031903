@@ -46,10 +46,12 @@ src/                   website, uploaded to htdocs as is
   404.html             error page
   .htaccess            HTTPS redirect, security headers
   css/style.css        styles
+  fonts/               Tiny5 pixel font (WOFF2 subset) + OFL licence
   js/content.js        all text in kk / ru / en
   js/app.js            language switch, mobile menu
-  img/                 portrait (metadata stripped)
+  img/                 portrait, pixel avatar, sprites.svg
 tools/check.mjs        static checks (Node, no packages)
+tools/sprites.py       pixel sprites as text grids -> src/img/sprites.svg
 docs/                  T1-T8 documents, requirements.csv, tests.csv
   diagrams/            Mermaid sources, sitemap, wireframes (SVG)
   evidence/            initial prompt, first output, screenshots

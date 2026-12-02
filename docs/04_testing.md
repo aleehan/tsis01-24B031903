@@ -19,13 +19,14 @@ All test cases with results: [`tests.csv`](tests.csv). Every acceptance criterio
 | FR-10 | US-07 | AC-11 | T-11 | PASS |
 | NFR-03 | US-08 | AC-12 | T-12 | PASS |
 | NFR-08 | US-09 | AC-13 | T-13 | PASS |
-| NFR-04…NFR-07 | — | — | T-16 (static checks), T-17 | PASS |
+| NFR-04…NFR-07 | — | — | T-16, T-23 (static checks), T-17, T-24 | PASS |
+| Iteration 2 regression | US-01, US-02, US-05, US-09 | AC-01, AC-03, AC-07, AC-08, AC-13 | T-18…T-22 | PASS |
 
-Tests T-01…T-17 were run on 2026-12-02 against the local copy (`python -m http.server` on 127.0.0.1:8080) in the Chromium-based browser pane of the Claude desktop app, desktop width 800 px and mobile emulation 375×812. Checks on the deployed HTTPS site are listed in [`06_deployment.md`](06_deployment.md) and are still to be done.
+Tests T-01…T-17 were run on 2026-12-02 on iteration 1 (dark design); T-18…T-24 re-ran the key checks on iteration 2 (pixel design) the same day against the local copy (`python -m http.server` on 127.0.0.1:8080) in the Chromium-based browser pane of the Claude desktop app, desktop width 800 px and mobile emulation 375×812. Checks on the deployed HTTPS site are listed in [`06_deployment.md`](06_deployment.md) and are still to be done.
 
 ## Automated checks
 
-`node tools/check.mjs` (no dependencies) validates the markers the course checker needs and the project's own non-functional requirements. Output on 2026-12-02:
+`node tools/check.mjs` (no dependencies) validates the markers the course checker needs and the project's own non-functional requirements. Output on 2026-12-02 after the iteration 2 redesign:
 
 ```
 PASS  S-01  meta charset utf-8
@@ -36,19 +37,20 @@ PASS  S-04  button data-testid="lang-ru"
 PASS  S-04  button data-testid="lang-en"
 PASS  S-05  menu button data-testid="menu"
 PASS  S-06  all 8 data-section blocks
-PASS  S-07  every <img> has alt (1 images)
-PASS  S-08  kk: same keys as en, none empty (68)
-PASS  S-08  ru: same keys as en, none empty (68)
-PASS  S-08  en: same keys as en, none empty (68)
-PASS  S-09  every key used in HTML exists in content (64 keys)
+PASS  S-07  every <img> has alt (2 images)
+PASS  S-08  kk: same keys as en, none empty (72)
+PASS  S-08  ru: same keys as en, none empty (72)
+PASS  S-08  en: same keys as en, none empty (72)
+PASS  S-09  every key used in HTML exists in content (68 keys)
 PASS  S-10  no unused content keys
 PASS  S-11  English text in HTML equals content.en
 PASS  S-12  kk content contains Kazakh-specific letters
 PASS  S-13  no http:// assets or links
 PASS  S-14  no secrets in src/
-PASS  S-15  page weight under 400 KB (192.9 KB)
+PASS  S-15  page weight under 400 KB (228.5 KB)
 PASS  S-16  photo under 150 KB (141.7 KB)
-PASS  S-17  local files referenced by index.html exist (6)
+PASS  S-17  local files referenced by index.html exist (8)
+PASS  S-19  every sprite used exists in sprites.svg (11)
 PASS  S-18  target=_blank links use https and rel=noopener (6)
 
 All checks passed
@@ -80,6 +82,8 @@ Tester: _(first name or "classmate", with their permission)_, device: _, date: _
 | D-02 | Scripted test T-03 | Switching language while reading the contact section moved the page by 48 px, because text above changed length | `app.js` remembers the section at the top of the screen and restores its position after the switch | b99c9f5 | T-03 PASS |
 | D-03 | Exploratory test on 375 px | Mobile menu stayed open when the URL hash changed without a click (back button) | Close menu on `hashchange`, and when the screen grows past the breakpoint | f3c92b9 | T-15 PASS |
 | D-04 | Content review | Project text repeated the stack line and the first AI draft said Promptly is "for working with prompts", which the author never stated | Removed the duplicate and the unverified phrase in all three languages | f3c92b9 | S-11 PASS |
+| D-05 | Static check S-07 (iteration 2) | New pixel avatar in the header had an empty `alt`; on screens under 400 px the name next to it is hidden, so the link had no text | Translated alt text `brand.avatar` in kk / ru / en | 29e0fd8 | T-23 PASS |
+| D-06 | Visual check (iteration 2) | CS2 crosshair sprite drawn with thin lime lines was almost invisible on the paper background | Redrew the sprite with 3 px outlined arms | 29e0fd8 | Before: `evidence/pixel-desktop-activities-kk-before-crosshair-fix.jpg`, after: `evidence/pixel-mobile-activities-kk.jpg` |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 

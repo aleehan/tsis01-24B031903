@@ -25,8 +25,9 @@ External items:
 | Item | Source | Owner | License / permission |
 | --- | --- | --- | --- |
 | Portrait photo `src/img/alikhan-*.jpg` | Author's phone | Alikhan Murat | Author's own work, published by the author |
-| Icons (arrow, menu) | Inline SVG paths written for this repo | Alikhan Murat | Original; GitHub, LinkedIn and Telegram appear only as text labels, no brand logos |
-| Fonts | System font stack (no web fonts downloaded) | OS vendors | Not redistributed |
+| Pixel sprites and menu icon | `tools/sprites.py` -> `src/img/sprites.svg`, written for this site | Alikhan Murat | Original pixel art; GitHub, LinkedIn and Telegram appear only as text labels, no brand logos |
+| Pixel avatar `src/img/avatar-32.png` | Reduced copy of the portrait (32×32 px) | Alikhan Murat | Author's own work, no metadata |
+| Fonts | Tiny5 (self-hosted subset, SIL OFL 1.1) + system font stack | The Tiny5 Project Authors; OS vendors | OFL text shipped in `src/fonts/OFL.txt` |
 | Organisation names (KBTU, Samsung Electronics, SDU, Cisco NetAcad) | Plain text only, no logos | Respective organisations | Factual mention, no logos or trademarks reproduced |
 
 ## Public / private / omitted

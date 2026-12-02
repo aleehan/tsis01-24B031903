@@ -15,6 +15,7 @@ Read this before changing anything in the repository.
 | --- | --- |
 | Run locally | `python -m http.server 8080 --bind 127.0.0.1 --directory src` |
 | Static checks | `node tools/check.mjs` (must print "All checks passed") |
+| Rebuild sprites | `python tools/sprites.py` (after editing a grid) |
 | Release | `git tag v1.0` then `git push origin v1.0` |
 
 ## Conventions
@@ -22,7 +23,9 @@ Read this before changing anything in the repository.
 - **Text lives in `src/js/content.js`.** Add a key to all three languages at once. The English value must also be the text inside the matching `data-i18n` element in `index.html` (check S-11 enforces it).
 - Mark translatable text with `data-i18n="key"`, alt text with `data-i18n-alt`, aria labels with `data-i18n-aria`. Insert text with `textContent` only, never `innerHTML`.
 - Keep the checker markers: `data-testid="lang-kk|lang-ru|lang-en"`, `data-testid="menu"`, `data-section="intro|education|subjects|activities|projects|plans|contact|privacy"`.
-- CSS: design tokens are custom properties in `:root` of `src/css/style.css`. Spacing on a 4 px grid, one accent colour (`--accent`), one easing curve, weights 400 to 600, no gradients or glows.
+- CSS: design tokens are custom properties in `:root` of `src/css/style.css`. Spacing on a 4 px grid, coral (`--coral`) is the only chrome accent, lime (`--lime`) only behind the portrait and on the active key, hard ink shadows (`--drop`), no gradients, glows or blur.
+- Pixel font Tiny5 for headings, labels, buttons and numbers only; paragraphs stay in the system font. If new Kazakh or Cyrillic characters are added, re-check them in the subset font.
+- New pixel art goes into `tools/sprites.py` as a text grid, never as an external icon set.
 - Images: every `<img>` has `alt`; strip metadata before adding a photo; keep each image under 150 KB.
 - Links: `https://` only; external links get `target="_blank" rel="noopener noreferrer"` and the translated "(opens in a new tab)" text.
 - Commits: small, one purpose each, imperative message (for example `Fix menu closing on hash change`).
