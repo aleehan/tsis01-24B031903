@@ -94,7 +94,8 @@ a:hover { color: var(--coral-ink); }
   border: 0;
 }
 
-/* pixel sprites from img/sprites.svg */
+/* pixel sprites: <symbol>s inlined at the top of <body> */
+.sprite-sheet { position: absolute; width: 0; height: 0; overflow: hidden; }
 .sprite {
   display: block;
   flex: none;

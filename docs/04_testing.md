@@ -50,7 +50,8 @@ PASS  S-14  no secrets in src/
 PASS  S-15  page weight under 400 KB (228.5 KB)
 PASS  S-16  photo under 150 KB (141.7 KB)
 PASS  S-17  local files referenced by index.html exist (8)
-PASS  S-19  every sprite used exists in sprites.svg (11)
+PASS  S-20  no external <use href="file.svg#id">
+PASS  S-19  every <use> points to an inline sprite (11)
 PASS  S-18  target=_blank links use https and rel=noopener (6)
 
 All checks passed
@@ -84,6 +85,7 @@ Tester: _(first name or "classmate", with their permission)_, device: _, date: _
 | D-04 | Content review | Project text repeated the stack line and the first AI draft said Promptly is "for working with prompts", which the author never stated | Removed the duplicate and the unverified phrase in all three languages | f3c92b9 | S-11 PASS |
 | D-05 | Static check S-07 (iteration 2) | New pixel avatar in the header had an empty `alt`; on screens under 400 px the name next to it is hidden, so the link had no text | Translated alt text `brand.avatar` in kk / ru / en | 29e0fd8 | T-23 PASS |
 | D-06 | Visual check (iteration 2) | CS2 crosshair sprite drawn with thin lime lines was almost invisible on the paper background | Redrew the sprite with 3 px outlined arms | 29e0fd8 | Before: `evidence/pixel-desktop-activities-kk-before-crosshair-fix.jpg`, after: `evidence/pixel-mobile-activities-kk.jpg` |
+| D-07 | Author, opening `src/index.html` by double-click (iteration 2) | All pixel icons were missing: `<use href="img/sprites.svg#id">` is blocked by browsers for pages opened from disk (`file://`), although it worked over HTTP | Sprites are now inlined as `<symbol>`s at the top of `<body>` by `tools/sprites.py`; `sprites.svg` removed; new check S-20 forbids external `<use>` references | see git log "Inline pixel sprites" | T-25 PASS |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 

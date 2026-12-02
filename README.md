@@ -24,7 +24,7 @@ No build step and no dependencies.
 python -m http.server 8080 --bind 127.0.0.1 --directory src
 ```
 
-Then open http://127.0.0.1:8080/. A plain double-click on `src/index.html` also works.
+Then open http://127.0.0.1:8080/ and stop the server with Ctrl+C. A plain double-click on `src/index.html` also works (English, Russian and Kazakh switch; sprites are inlined so they show on `file://` too).
 
 Checks:
 
@@ -49,9 +49,9 @@ src/                   website, uploaded to htdocs as is
   fonts/               Tiny5 pixel font (WOFF2 subset) + OFL licence
   js/content.js        all text in kk / ru / en
   js/app.js            language switch, mobile menu
-  img/                 portrait, pixel avatar, sprites.svg
+  img/                 portrait, pixel avatar
 tools/check.mjs        static checks (Node, no packages)
-tools/sprites.py       pixel sprites as text grids -> src/img/sprites.svg
+tools/sprites.py       pixel sprites as text grids -> inlined into src/index.html
 docs/                  T1-T8 documents, requirements.csv, tests.csv
   diagrams/            Mermaid sources, sitemap, wireframes (SVG)
   evidence/            initial prompt, first output, screenshots

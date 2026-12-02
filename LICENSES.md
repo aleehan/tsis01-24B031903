@@ -5,7 +5,7 @@
 | Website code (`src/`, `tools/`) | Written for this project with Claude Code; reviewed by the author | Alikhan Murat | All rights reserved by the author (course submission) |
 | Portrait `src/img/alikhan-480.jpg`, `alikhan-800.jpg` | Author's own photo, resized and re-encoded without metadata | Alikhan Murat | Author's own work, used with the author's consent |
 | Pixel avatar `src/img/avatar-32.png` | Made from the author's own photo (32×32 px, 12 colours) | Alikhan Murat | Author's own work |
-| Pixel sprites `src/img/sprites.svg` (laptop, cap, book, trophy, dumbbell, mountain, crosshair, flag, plane, lock, arrow) | Drawn as text grids in `tools/sprites.py` for this project | Alikhan Murat | Original, no third-party icon set |
+| Pixel sprites, inlined in `src/index.html` (laptop, cap, book, trophy, dumbbell, mountain, crosshair, flag, plane, lock, arrow) | Drawn as text grids in `tools/sprites.py` for this project | Alikhan Murat | Original, no third-party icon set |
 | Menu icon (inline SVG in `index.html`) | Two rectangles drawn for this project | Alikhan Murat | Original |
 | Font Tiny5 `src/fonts/tiny5-regular.woff2`, `tiny5-bold.woff2` | github.com/google/fonts, `ofl/tiny5`, downloaded 2026-12-02; subset to Latin + Cyrillic + punctuation and pinned to wght 400 / 700 with fontTools | The Tiny5 Project Authors (github.com/Gissio/font_tiny5) | SIL Open Font License 1.1, full text in `src/fonts/OFL.txt` |
 | Favicon `src/favicon.svg` | Made for this project (initials "AM") | Alikhan Murat | Original |

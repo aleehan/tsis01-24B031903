@@ -15,7 +15,7 @@ Read this before changing anything in the repository.
 | --- | --- |
 | Run locally | `python -m http.server 8080 --bind 127.0.0.1 --directory src` |
 | Static checks | `node tools/check.mjs` (must print "All checks passed") |
-| Rebuild sprites | `python tools/sprites.py` (after editing a grid) |
+| Rebuild sprites | `python tools/sprites.py` (rewrites the block between `sprites:start` / `sprites:end` in `src/index.html`) |
 | Release | `git tag v1.0` then `git push origin v1.0` |
 
 ## Conventions

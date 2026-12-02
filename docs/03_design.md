@@ -29,7 +29,7 @@ src/
   fonts/            Tiny5 pixel font (subset WOFF2) + OFL.txt
   js/content.js     data only: CONTENT = { en, ru, kk }
   js/app.js         behaviour: language choice, menu
-  img/              portrait (480, 800 px), pixel avatar, sprites.svg
+  img/              portrait (480, 800 px), pixel avatar
   favicon.svg
 ```
 
@@ -78,7 +78,7 @@ Changed at my request after I showed the agent a pixel-style reference screensho
 
 Tokens: warm paper ramp (`#f4f1e8` page, `#fffdf7` cards, `#1d1b16` ink, `#4a453b` / `#6b6456` text), coral `#e0532f` as the only chrome accent (as text `#b33a1b`, 5.6:1), lime `#d4f25c` only behind the portrait and on the active language key. Type: Tiny5 (pixel, OFL) for headings, labels, buttons and numbers; system sans for paragraphs. 4 px spacing grid, one easing curve `cubic-bezier(0.22, 1, 0.36, 1)`.
 
-Pixel art: 11 original sprites drawn as character grids in `tools/sprites.py` and generated into `src/img/sprites.svg` (one `<symbol>` per sprite, used with `<use href>`). The header avatar `src/img/avatar-32.png` is my own photo reduced to 32×32 px with 12 colours and shown with `image-rendering: pixelated`.
+Pixel art: 11 original sprites drawn as character grids in `tools/sprites.py` and inlined by the generator at the top of `<body>` in `src/index.html` (one `<symbol>` per sprite, used with `<use href="#id">`). The first version used a separate `src/img/sprites.svg`; it was inlined after defect D-07 (icons missing when the page is opened from disk). The header avatar `src/img/avatar-32.png` is my own photo reduced to 32×32 px with 12 colours and shown with `image-rendering: pixelated`.
 
 ## Design decisions and trade-offs
 
@@ -89,7 +89,7 @@ Pixel art: 11 original sprites drawn as character grids in `tools/sprites.py` an
 | DD-03 | Translations in one `content.js` loaded with `<script defer>`, English also baked into HTML | `fetch()` of `kk.json` / `ru.json`; three separate HTML files per language; PHP `?lang` rendering | No network request that can fail separately, works from `file://` and through InfinityFree's browser check; switching is instant; English fallback without JS | All three languages are downloaded (~20 KB) even if one is read; search engines index the English version first |
 | DD-04 | Contact through public profile links only | PHP contact form, `mailto:` | No personal data stored, nothing to spam or exploit, no input validation surface | Visitor needs a GitHub/LinkedIn/Telegram account to write |
 | DD-05 | Iteration 1: system fonts only. Iteration 2: self-hosted pixel font Tiny5 for display text, system fonts for paragraphs | Pixelify Sans, Press Start 2P, Handjet; Google Fonts CDN | Pixelify Sans lacks ә ғ қ ң ө ұ ү һ (checked with fontTools); Press Start 2P is too wide for long Kazakh headings; Handjet hardly reads as pixel. Tiny5 has every Kazakh letter, is OFL, and after subsetting to Latin + Cyrillic + punctuation and pinning the axes it is 5 KB per weight. Self-hosting keeps CSP `font-src 'self'` and avoids a third-party request | Two extra requests (~10 KB); paragraphs still use the device's system font, so body text looks slightly different between OSes |
-| DD-06 | Pixel art as one SVG sprite sheet generated from text grids | PNG sprites; inline SVG in every place; emoji or an icon set | One cached file (19 KB) for 11 sprites, crisp at any size (`shape-rendering: crispEdges`), editable as text in `tools/sprites.py`, no third-party licence | `<use href>` to an external file needs same-origin hosting (fine on InfinityFree); sprites are decorative and hidden from screen readers |
+| DD-06 | Pixel art as SVG `<symbol>`s generated from text grids and inlined once at the top of `index.html` | Separate `sprites.svg` file (first version); PNG sprites; copying the SVG into every place; emoji or an icon set | Crisp at any size (`shape-rendering: crispEdges`), editable as text in `tools/sprites.py`, no third-party licence, no extra request, and works when the page is opened from disk: browsers block `<use href="file.svg#id">` on `file://` (D-07) | HTML grows by ~19 KB and the sprites are not cached separately; `index.html` must be regenerated with `python tools/sprites.py` after a sprite edit |
 
 ## Reused components
 
