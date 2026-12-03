@@ -57,12 +57,12 @@ All on 2026-12-03 in Chrome (desktop) and the Claude desktop app's browser pane 
 | Unknown URL shows 404 page | PASS: `/no/such/page` shows our styled 404 in kk / ru / en (`ErrorDocument` works) |
 | Security headers / CSP applied | PASS: on the live page an injected inline script did not run (`script-src-elem` violation) and an image from another origin was blocked (`img-src` violation); a `fetch()` from the page was refused (`connect-src 'none'`). Other headers could not be read because the CSP itself blocks `fetch` and `curl` is blocked by the host |
 | No CSP / Permissions-Policy errors in the console | PASS: no console messages recorded on the live page |
-| `og:image` absolute + `og:url` (review R-10) | Done in commit `949ca7c`: `https://24b031903.freedev.app/img/alikhan-800.jpg`. Telegram preview not tested yet |
+| `og:image` absolute + `og:url` (review R-10) | Tags set in commit `949ca7c`. Telegram preview: FAIL (T-39), no card is shown because Telegram's bot cannot pass InfinityFree's JavaScript browser check; the link itself opens normally. Screenshot `evidence/deployed-telegram-no-preview.png` |
 | `?v=` on CSS/JS | `20261202`, first deploy, nothing cached before |
 
 ## Hosting limitations
 
-- InfinityFree serves a JavaScript browser check before the first page view (visible as `&i=1` added to the URL). Real browsers pass it automatically; `curl` and other non-browser clients only get the check page, so link previews and automated checkers that do not run JavaScript may not see the site.
+- InfinityFree serves a JavaScript browser check before the first page view (visible as `&i=1` added to the URL). Real browsers pass it automatically; `curl` and other non-browser clients only get the check page. Confirmed on 2026-12-03: a link sent in Telegram shows no preview card (T-39), because Telegram's bot does not run JavaScript.
 - The free plan has daily hit limits and no shell access; configuration is limited to `.htaccess`.
 - The free SSL certificate must stay renewed; this is why HSTS was not enabled (review R-07).
 - Response headers other than CSP could not be inspected from the outside because of the browser check.

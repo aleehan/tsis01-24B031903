@@ -2,7 +2,7 @@ URL: https://24b031903.freedev.app/
 Commit: v1.0
 Test credentials: not required (no login)
 Known limitations:
-- Free InfinityFree hosting runs a JavaScript browser check on the first visit; non-browser clients such as curl only see that check page.
+- Free InfinityFree hosting runs a JavaScript browser check on the first visit; non-browser clients such as curl and Telegram's link-preview bot only see that check page, so shared links get no preview card.
 - Without JavaScript the page is shown in English only.
 - Paragraph fonts are system fonts, so typography differs slightly between devices.
 - HSTS is not enabled because the free SSL certificate must be renewed; HTTP is redirected to HTTPS instead.
