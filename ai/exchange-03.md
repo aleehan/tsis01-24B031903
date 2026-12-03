@@ -153,4 +153,4 @@ Closing message of the agent (verbatim):
 - Font source: github.com/google/fonts (`ofl/tiny5/METADATA.pb`, `OFL.txt`); file type checked with `file` and magic bytes; glyph coverage with fontTools `getBestCmap()`.
 - Browser pane screenshots: `docs/evidence/pixel-*.jpg`, `font-specimen-kk.jpg`.
 - `node tools/check.mjs`: 23 of 23 PASS.
-- _To do by me:_ look at the new design on my own phone and confirm I like it.
+- Manual test on 2026-12-03: a friend used the deployed pixel design on an iPhone 13 and found no problems (T-40).

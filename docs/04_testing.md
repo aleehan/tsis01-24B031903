@@ -65,21 +65,23 @@ All checks passed
 
 In-browser scripted checks (JavaScript run in the page through the browser pane) covered T-01…T-13: language switching, `html lang`, title, storage, scroll position, link attributes, no-JS rendering in a sandboxed iframe, horizontal overflow at 375 px.
 
-Still to run: Lighthouse / PageSpeed Insights on the deployed URL, and a second browser (Firefox or Safari on a phone).
+Not run: Lighthouse / PageSpeed Insights (the host's JavaScript browser check blocks external testing services). A second browser engine was covered by the manual test on an iPhone 13 (T-40).
 
 ## Manual user testing
 
-**Not done yet.** It must be done by the author with at least one other person (classmate, friend or family member) on their own phone. Planned script, to be filled in with what really happened:
+Done on 2026-12-03 on the deployed site https://24b031903.freedev.app/ (test T-40).
 
-| Step | Task given to the tester | Observation | Problem found | Fix |
-| --- | --- | --- | --- | --- |
-| 1 | Open the public URL on your phone and tell me who this page is about | | | |
-| 2 | Switch the page to the language you read best | | | |
-| 3 | Find which school I finished | | | |
-| 4 | Find a way to message me | | | |
-| 5 | Anything confusing, broken or wrongly translated? | | | |
+| Item | What happened |
+| --- | --- |
+| Tester | A friend of the author (not named, by the author's choice) |
+| Device and browser | iPhone 13, iOS browser (WebKit) — a second browser engine besides the Chromium-based browsers used for T-01…T-39 |
+| How it was run | Free exploration, not a fixed script: the tester opened the public link and pressed every button and link and looked through every section |
+| Result | No problems found. The tester said everything was clear and intuitive and had no questions |
+| Defects | None reported, so no corrections were needed |
 
-Tester: _(first name or "classmate", with their permission)_, device: _, date: _.
+Author's own review on the same day: the author (native Kazakh speaker, fluent in Russian) read the Kazakh and Russian texts on the site and confirmed them, including the spelling of the name "Алихан Мұрат" (closes risk RK-01).
+
+Limitation of this test: one tester and free exploration only; there was no timed task list, so the result shows that nothing was confusing, not how fast each task can be done.
 
 ## Defects and corrections
 

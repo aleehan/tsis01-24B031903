@@ -1,38 +1,20 @@
 # Supervision checkpoints
 
-Only checkpoints that really took place are recorded here. Dates and teacher feedback are filled in by the author after each meeting.
+**No supervision checkpoint with the teacher took place.** I did not show the work to the teacher during the project, and by the time I understood what the checkpoints were (2026-12-03) it was no longer possible to arrange them before the deadline. Following the integrity rules of the assignment ("Report only real tests, real AI exchanges and real checkpoints. If something did not happen, say so"), nothing is invented here.
 
-## 01 Requirements
+The material for each checkpoint was prepared and is in the repository, so it can be shown at the final demonstration.
 
-Status: not held yet.
-Prepared: scope, public/private content, user stories, acceptance criteria, backlog (`01_requirements.md`, `02_content_privacy.md`).
-Teacher feedback: _
-What changed after it: _
+| Checkpoint | Status | Material that was ready | Teacher feedback | What changed after it |
+| --- | --- | --- | --- | --- |
+| 01 Requirements | Not held | `01_requirements.md`, `02_content_privacy.md`, `requirements.csv` (scope, public / private / omitted content, 9 user stories, 13 acceptance criteria, prioritised backlog) | None | — |
+| 02 Design | Not held | `03_design.md`, `diagrams/` (sitemap, desktop and mobile wireframes, sequence and class diagrams, multilingual plan) | None | — |
+| 03 Prototype | Not held | First working version (commit dacfa86, `evidence/first-output/`), repository structure, risks RK-01…RK-06 | None | — |
+| 04 Quality | Not held | `04_testing.md`, `tests.csv`, defects D-01…D-08, agentic review `05_ai_review.md` | None | — |
+| 05 Launch | Not held | Public URL https://24b031903.freedev.app/, `06_deployment.md`, reflection | None | — |
 
-## 02 Design
+Instead of teacher checkpoints, the two iterations were driven by my own decisions and by review:
 
-Status: not held yet.
-Prepared: sitemap, wireframes, UML, architecture and multilingual plan (`03_design.md`, `diagrams/`).
-Teacher feedback: _
-What changed after it: _
+- Iteration 1 → 2: I asked for a different visual style (pixel design), see `03_design.md` and `ai/exchange-03.md`.
+- Quality: the agentic review (`05_ai_review.md`), my own test of opening the file from disk (D-07), and the manual test on an iPhone (T-40).
 
-## 03 Prototype
-
-Status: not held yet.
-Prepared: local version of the site (commit dacfa86 and later), repository structure, risks RK-01…RK-06.
-Teacher feedback: _
-What changed after it: _
-
-## 04 Quality
-
-Status: not held yet.
-Prepared: traceability, executed tests, defects D-01…D-04 (`04_testing.md`, `tests.csv`), agentic review (`05_ai_review.md`).
-Teacher feedback: _
-What changed after it: _
-
-## 05 Launch
-
-Status: not held yet.
-Prepared: public URL, final evidence, reflection (`06_deployment.md`, `07_reflection.md`).
-Teacher feedback: _
-What changed after it: _
+What I would do differently: show the requirements and design to the teacher in the first days, before writing code.

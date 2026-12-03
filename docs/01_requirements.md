@@ -41,7 +41,7 @@ In scope:
 
 | ID | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- | --- |
-| RK-01 | Kazakh translation is inaccurate or machine-sounding | Medium | High (counts as incomplete requirement) | Author is a native Kazakh speaker and reviews every Kazakh string. |
+| RK-01 | Kazakh translation is inaccurate or machine-sounding | Medium | High (counts as incomplete requirement) | Author is a native Kazakh speaker and reviews every Kazakh string. Done 2026-12-03 (T-41). |
 | RK-02 | Oversharing personal data (photo metadata, workplace, plans) | Medium | High | Content classification in `02_content_privacy.md`; EXIF/GPS stripped from the photo; plans kept general by author's choice. |
 | RK-03 | InfinityFree outage or slow DNS for a new subdomain | Medium | Medium | Deploy early (2+ days before deadline); keep full source in GitHub as backup. |
 | RK-04 | AI-generated text adds claims that are not true | Medium | High | Every factual sentence checked against the author's own answers; no invented achievements. |

@@ -156,4 +156,4 @@ Closing message of the agent (verbatim):
 - `node tools/check.mjs` output in `docs/04_testing.md`.
 - Pillow (`Image.getexif()`, GPS IFD) for photo metadata.
 - Submission Guide p. 3 for the checker markers; unslop `references/tokens.md` for spacing, colour and motion values.
-- _To do by me:_ read every Kazakh and Russian string on the page and confirm or correct it.
+- My own check on 2026-12-03: I read every Kazakh and Russian string on the deployed site and confirmed them, including the spelling of my name (T-41).
