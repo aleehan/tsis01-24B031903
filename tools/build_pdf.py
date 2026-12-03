@@ -57,6 +57,8 @@ tr { page-break-inside: avoid; }
 img { max-width: 100%; }
 figure { margin: 8pt 0; page-break-inside: avoid; }
 figcaption { font-size: 9pt; color: #4a453b; }
+img.diagram { width: 100%; max-height: 225mm; object-fit: contain; }
+.diagrams figure + figure { page-break-before: always; }
 .cover { page-break-after: always; padding-top: 60mm; }
 .cover h1 { font-size: 26pt; }
 .cover p { font-size: 12pt; margin: 4pt 0; }
@@ -114,6 +116,7 @@ def print_pdf(html_text: str, out: Path) -> None:
         out.parent.mkdir(exist_ok=True)
         subprocess.run(
             [browser, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
+             f"--user-data-dir={Path(tmp) / 'profile'}", "--no-first-run",
              "--allow-file-access-from-files", f"--print-to-pdf={out}", page.as_uri()],
             check=True, capture_output=True, timeout=180,
         )
@@ -188,7 +191,7 @@ def diagram_html(stem: str) -> str:
     source = DOCS / "diagrams" / f"{stem}.svg"
     for p in (rendered, source):
         if p.exists():
-            return f'<img src="{p.resolve().as_uri()}" alt="{html.escape(stem)}">'
+            return f'<img class="diagram" src="{p.resolve().as_uri()}" alt="{html.escape(stem)}">'
     mmd = DOCS / "diagrams" / f"{stem}.mmd"
     return f"<pre><code>{html.escape(mmd.read_text(encoding='utf-8'))}</code></pre>"
 
@@ -213,7 +216,7 @@ def build_report() -> None:
     parts.append('<section class="doc"><h1>Appendix A: requirements.csv</h1>' + csv_table(DOCS / "requirements.csv") + "</section>")
     parts.append('<section class="doc"><h1>Appendix B: tests.csv</h1>' + csv_table(DOCS / "tests.csv") + "</section>")
     figs = "".join(f"<figure>{diagram_html(s)}<figcaption>{html.escape(c)}</figcaption></figure>" for s, c in DIAGRAMS)
-    parts.append(f'<section class="doc"><h1>Appendix C: diagrams and wireframes</h1>{figs}</section>')
+    parts.append(f'<section class="doc diagrams"><h1>Appendix C: diagrams and wireframes</h1>{figs}</section>')
     shots = "".join(
         f'<figure><img src="{(DOCS / "evidence" / f).resolve().as_uri()}" alt="{html.escape(c)}" style="max-height:120mm">'
         f"<figcaption>{html.escape(c)} (docs/evidence/{f})</figcaption></figure>"

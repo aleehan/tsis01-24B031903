@@ -32,6 +32,12 @@ Checks:
 node tools/check.mjs
 ```
 
+Submission PDFs (need `pip install markdown` and Microsoft Edge or Chrome):
+
+```powershell
+python tools/build_pdf.py all
+```
+
 Deploy: upload the **contents** of `src/` (including the hidden `.htaccess`) into `htdocs/` on InfinityFree with the File Manager or FTP. See [`docs/06_deployment.md`](docs/06_deployment.md).
 
 ## Repository map
@@ -52,6 +58,8 @@ src/                   website, uploaded to htdocs as is
   img/                 portrait, pixel avatar
 tools/check.mjs        static checks (Node, no packages)
 tools/sprites.py       pixel sprites as text grids -> inlined into src/index.html
+tools/build_pdf.py     builds submission/01_Report.pdf and 03_AI_Evidence.pdf from docs/ and ai/
+tools/render_mermaid.py  renders docs/diagrams/*.mmd to docs/diagrams/rendered/*.svg
 docs/                  T1-T8 documents, requirements.csv, tests.csv
   diagrams/            Mermaid sources, sitemap, wireframes (SVG)
   evidence/            initial prompt, first output, screenshots
