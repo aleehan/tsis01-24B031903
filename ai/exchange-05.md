@@ -120,6 +120,7 @@ Closing message (verbatim):
 
 - D-08: the agent's own application of review finding F-05 broke the Russian header between 861 and ~1100 px; found by measuring before committing.
 - Two tooling hiccups (a Python heredoc that would not match a marker; a new localhost port the browser pane was not allowed to open), worked around and stated openly.
+- Counting error in the closing message: it says "28" checks. That was the number of result lines before S-25 was added in the same exchange; the final script has 25 checks (S-01…S-25) that print 29 result lines, because S-04 and S-08 run once per language. Corrected in later documents.
 - A screenshot made the open menu look semi-transparent; checked with computed styles that this was a frame in the middle of the fade-in, not a bug.
 
 ## Changes made
@@ -129,6 +130,6 @@ Closing message (verbatim):
 
 ## Verification sources
 
-- `node tools/check.mjs`: 28 of 28 PASS on the repo; deliberate faults on a scratch copy all reported.
+- `node tools/check.mjs`: all PASS on the repo (25 checks, 29 result lines after S-25 was added); deliberate faults on a scratch copy all reported.
 - Browser pane measurements at 375, 880, 1130 and 1300 px; real Tab / Enter / Esc key presses; sandboxed no-JS iframe.
 - Node WCAG contrast calculation.
