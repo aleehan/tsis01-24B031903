@@ -8,7 +8,7 @@ Alikhan Murat, Information Systems, KBTU, student ID 24B031903.
 
 ## Links
 
-- Website: https://_to be added after deployment_
+- Website: https://24b031903.freedev.app/
 - Repository: https://github.com/aleehan/tsis01-24B031903
 - AI tool used: Claude Code (desktop app), model Claude Opus 5.5
 

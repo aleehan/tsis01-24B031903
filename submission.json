@@ -2,7 +2,7 @@
   "student_id": "24B031903",
   "full_name": "Murat Alikhan",
   "group": "",
-  "site_url": "https://",
+  "site_url": "https://24b031903.freedev.app/",
   "repo_url": "https://github.com/aleehan/tsis01-24B031903",
   "release_tag": "v1.0",
   "vibe_platform": "Claude Code",
@@ -14,8 +14,9 @@
   ],
   "has_auth": false,
   "known_limitations": [
-    "Free InfinityFree hosting: a browser check page may appear on the first visit and some Apache headers may be ignored",
-    "Translations are loaded with JavaScript; without JavaScript the page is shown in English only",
-    "Fonts are the visitor's system fonts, so typography differs slightly between devices"
+    "Free InfinityFree hosting runs a JavaScript browser check on the first visit; non-browser clients such as curl only see that check page",
+    "Without JavaScript the page is shown in English only",
+    "Fonts for paragraphs are system fonts, so typography differs slightly between devices",
+    "HSTS is not enabled because the free SSL certificate must be renewed; HTTP is redirected to HTTPS instead"
   ]
 }

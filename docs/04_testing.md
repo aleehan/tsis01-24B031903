@@ -23,7 +23,7 @@ All test cases with results: [`tests.csv`](tests.csv). Every acceptance criterio
 | Agentic review fixes | US-05, US-08, US-09 | AC-07, AC-12, AC-13 | T-26…T-30 | PASS |
 | Iteration 2 regression | US-01, US-02, US-05, US-09 | AC-01, AC-03, AC-07, AC-08, AC-13 | T-18…T-22 | PASS |
 
-Tests T-01…T-17 were run on 2026-12-02 on iteration 1 (dark design); T-18…T-24 re-ran the key checks on iteration 2 (pixel design) the same day against the local copy (`python -m http.server` on 127.0.0.1:8080) in the Chromium-based browser pane of the Claude desktop app, desktop width 800 px and mobile emulation 375×812. Checks on the deployed HTTPS site are listed in [`06_deployment.md`](06_deployment.md) and are still to be done.
+Tests T-01…T-17 were run on 2026-12-02 on iteration 1 (dark design); T-18…T-24 re-ran the key checks on iteration 2 (pixel design) the same day against the local copy (`python -m http.server` on 127.0.0.1:8080) in the Chromium-based browser pane of the Claude desktop app, desktop width 800 px and mobile emulation 375×812. Checks on the deployed HTTPS site (T-31…T-38, 2026-12-03) are in [`06_deployment.md`](06_deployment.md).
 
 ## Automated checks
 
