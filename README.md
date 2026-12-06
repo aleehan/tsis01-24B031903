@@ -46,7 +46,7 @@ Deploy: upload the **contents** of `src/` (including the hidden `.htaccess`) int
 README.md              this file
 AGENTS.md              instructions for AI coding agents
 LICENSES.md            sources and licences of every reused item
-submission.json        data for the submission form
+submission.json        submission data (committed in the root before tag v1.0, not attached to the form)
 src/                   website, uploaded to htdocs as is
   index.html           page with English fallback text
   404.html             error page

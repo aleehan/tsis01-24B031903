@@ -25,7 +25,7 @@ https://24b031903.freedev.app/
 
 ## Release tag
 
-`v1.0` is created after the final report files are committed; full commit SHA: _ (`git rev-parse v1.0`). The site content was deployed from commit `949ca7c`.
+`v1.0` tags the final commit of the repository. Its full 40-character SHA (`git rev-parse v1.0`) is entered in the submission form; a commit cannot contain its own hash, so it is not written here. The site files were deployed from commit `949ca7c`; later commits changed only documentation, submission files and build scripts, not `src/` (checked with `git diff 949ca7c v1.0 -- src`).
 
 ## Launch date
 
